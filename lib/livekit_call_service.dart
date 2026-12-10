@@ -92,11 +92,11 @@ class LiveKitCallService implements CallService {
 
   void _listenToRoom() {
     _room.createListener()
-      ..on<ParticipantConnectedEvent>((_) => _refreshPipTrack())
-      ..on<ParticipantDisconnectedEvent>((_) => _refreshPipTrack())
-      ..on<TrackSubscribedEvent>((_) => _refreshPipTrack())
-      ..on<TrackUnsubscribedEvent>((_) => _refreshPipTrack())
-      ..on<TrackMutedEvent>((_) => _refreshPipTrack())
+      ..on<ParticipantConnectedEvent>((_) => _onRoomEvent())
+      ..on<ParticipantDisconnectedEvent>((_) => _onRoomEvent())
+      ..on<TrackSubscribedEvent>((_) => _onRoomEvent())
+      ..on<TrackUnsubscribedEvent>((_) => _onRoomEvent())
+      ..on<TrackMutedEvent>((_) => _onRoomEvent())
       ..on<TrackUnmutedEvent>((_) => _onRoomEvent());
   }
 
