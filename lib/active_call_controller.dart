@@ -50,6 +50,7 @@ class ActiveCallController {
     final session = _session;
     if (session == null) return;
     _minimized = true;
+    _endTimer?.cancel();
     final endsAt = session.endsAt;
     if (endsAt != null) {
       _endTimer = Timer(endsAt.difference(DateTime.now()), expand);
@@ -67,6 +68,7 @@ class ActiveCallController {
   Future<void> closeOther(String callId) async {
     final session = _session;
     if (session == null || session.callId == callId) return;
+    _endTimer?.cancel();
     _session = null;
     _notify();
     await session.close();

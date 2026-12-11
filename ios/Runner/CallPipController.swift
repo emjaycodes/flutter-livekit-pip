@@ -75,6 +75,7 @@ final class CallPipController: NSObject, FlutterStreamHandler, AVPictureInPictur
   }
 
   private func disable() {
+    let wasActive = pipController?.isPictureInPictureActive == true
     pipController?.stopPictureInPicture()
     track?.remove(renderer)
     track = nil
@@ -84,6 +85,7 @@ final class CallPipController: NSObject, FlutterStreamHandler, AVPictureInPictur
     pipController?.delegate = nil
     pipController = nil
     callViewController = nil
+    if wasActive { eventSink?(false) }
   }
 
   func onListen(withArguments arguments: Any?, eventSink events: @escaping FlutterEventSink) -> FlutterError? {
